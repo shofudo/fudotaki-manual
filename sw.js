@@ -3,7 +3,7 @@
    - Assets (images/css/js/audio): stale-while-revalidate
    - Immediate update: skipWaiting + clients.claim
 */
-const CACHE_VERSION = 'v1.2.3';
+const CACHE_VERSION = 'v1.2.4';
 const CACHE_NAME    = `fudotaki-manual-${CACHE_VERSION}`;
 
 /* GitHub Pages での配信パス（絶対パス） */

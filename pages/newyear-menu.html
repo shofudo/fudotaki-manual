@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<head><link rel="stylesheet" href="/fudotaki-manual/assets/css/theme.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>年末年始の献立（newyear-menu）</title>
+<style>
+  :root{
+    --bg:#f4efe8; --card:rgba(255,251,245,.9); --ink:#221c18; --muted:#756a62;
+    --acc:#8c2f2b; --acc-2:#5a3a2a; --gold:#b08a3e; --bd:rgba(108,88,69,.14); --radius:24px; --maxw:1040px;
+    --shadow:0 24px 60px rgba(34,28,24,.10);
+  }
+  html,body{margin:0;padding:0;background:radial-gradient(circle at top, rgba(255,255,255,.65), transparent 42%),linear-gradient(180deg,#f7f2eb,#efe7dd);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.72;}
+  header{position:sticky;top:0;z-index:20;background:rgba(248,243,236,.82);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--bd)}
+  .wrap{max-width:var(--maxw);margin:auto;padding:12px 18px;display:flex;gap:12px;align-items:center}
+  .brand{font-weight:700;letter-spacing:.08em}
+  .btn{appearance:none;border:1px solid var(--bd);background:rgba(255,251,245,.92);color:var(--ink);padding:10px 14px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 18px rgba(34,28,24,.06)}
+  .btn:active{transform:translateY(1px)}
+  .spacer{flex:1}
+
+  /* ヒーロー */
+  .hero{position:relative;width:100%;max-width:var(--maxw);margin:14px auto 0;padding:0 18px;box-sizing:border-box}
+  .hero img{width:100%;height:auto;aspect-ratio:16/5;object-fit:cover;border-radius:var(--radius);border:1px solid var(--bd);box-shadow:var(--shadow);display:block}
+  .hero-title{position:absolute;left:34px;bottom:16px;padding:8px 16px;border-radius:999px;font-weight:700;letter-spacing:.08em;color:#fff;background:rgba(90,30,26,.55);backdrop-filter:blur(2px);font-size:clamp(15px,3.2vw,21px);line-height:1.4}
+  .hero-title .np{display:block;font-size:11px;font-weight:400;letter-spacing:0;opacity:.9}
+
+  /* タブ */
+  .menu-nav{display:flex;gap:8px;max-width:var(--maxw);margin:14px auto 0;padding:0 18px;box-sizing:border-box}
+  .menu-tab{flex:1;padding:10px 4px 9px;border:1px solid var(--bd);border-radius:999px;background:rgba(255,251,245,.92);color:var(--muted);font-weight:700;font-size:15px;cursor:pointer;transition:.18s;text-align:center;line-height:1.3;font-family:inherit}
+  .menu-tab .tab-sub{display:block;font-size:10px;font-weight:400;margin-top:2px;opacity:.8;letter-spacing:.01em}
+  .menu-tab:active{transform:translateY(1px)}
+  .menu-tab.active{background:linear-gradient(135deg,var(--acc),var(--acc-2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(140,47,43,.30)}
+  .menu-panel{display:none}
+  .menu-panel.active{display:block}
+
+  main{max-width:var(--maxw);margin:16px auto 100px;padding:0 18px}
+  .block{background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0;overflow:hidden}
+
+  /* お品書き */
+  .menu-scroll{padding:26px 24px 30px;background:rgba(255,253,249,.78)}
+  .menu-sheet{max-width:760px;margin:auto;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;line-height:1.75}
+  .menu-title{margin:0 0 6px;text-align:center;font-size:21px;letter-spacing:.16em}
+  .menu-title .np{display:block;margin-top:5px;font-family:"Noto Sans Devanagari","Noto Sans",sans-serif;font-size:12px;font-weight:400;letter-spacing:0;color:var(--muted)}
+  .menu-date{text-align:center;font-size:13px;color:var(--muted);margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid rgba(113,83,61,.45);font-family:"Hiragino Sans","Noto Sans JP",sans-serif}
+  .menu-course{display:grid;grid-template-columns:110px 1fr;margin:0;padding:13px 0;border-bottom:1px solid rgba(108,88,69,.16);font-size:15px}
+  .menu-course:last-child{border-bottom:0}
+  .menu-course dt{grid-row:1 / span 8;font-weight:700;color:var(--acc)}
+  .menu-course dt .np{display:block;font-size:11px;font-weight:400;color:#596779}
+  .menu-course dd{margin:0 0 7px}
+  .menu-course dd:last-child{margin-bottom:0}
+  .menu-course .np{display:block;font-family:"Noto Sans Devanagari","Noto Sans",sans-serif;font-size:12px;line-height:1.55;color:#596779;letter-spacing:0}
+
+
+  /* 右下フローティング */
+  .fab-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:12px;z-index:50}
+  .fab{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc-2));color:#fff;border:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.20)}
+  .fab.secondary{background:#111827}
+  .fab svg{width:22px;height:22px;display:block;fill:#fff}
+
+  @media (max-width:560px){
+    .menu-scroll{padding:20px 16px 24px}
+    .menu-course{grid-template-columns:1fr;gap:4px}
+    .menu-course dt{grid-row:auto;margin-bottom:5px}
+    .menu-tab{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="btn" href="../index.html">← トップ</a>
+    <span class="brand">年末年始の献立</span>
+    <div class="spacer"></div>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="../assets/img/season-dinner/top2.jpg" alt="年末年始の献立">
+  <div class="hero-title">ねんまつ ねんし の こんだて<span class="np" lang="ne">वर्षान्त र नयाँ वर्षको विशेष मेनु</span></div>
+</div>
+
+<!-- 献立タブ -->
+<div class="menu-nav" role="tablist" aria-label="献立選択">
+  <button class="menu-tab" data-menu="omisoka" role="tab" aria-selected="false">大晦日<span class="tab-sub">12/31 夕食 / बेलुका</span></button>
+  <button class="menu-tab" data-menu="sanganichi-dinner" role="tab" aria-selected="false">三が日 夕食<span class="tab-sub">1/1〜1/3 / बेलुका</span></button>
+  <button class="menu-tab" data-menu="sanganichi-breakfast" role="tab" aria-selected="false">三が日 朝食<span class="tab-sub">1/1〜1/3 / बिहान</span></button>
+</div>
+
+<main id="content">
+
+  <!-- ===== 大晦日 ===== -->
+  <section class="block menu-panel" id="omisoka" data-menu="omisoka">
+    <div class="menu-scroll">
+      <div class="menu-sheet">
+        <h2 class="menu-title">令和八年　大晦日　お献立<span class="np" lang="ne">रेइवा आठौँ वर्ष・वर्षको अन्तिम दिन (ओओमिसोका) को मेनु</span></h2>
+        <p class="menu-date">12月31日 夕食</p>
+
+        <dl class="menu-course">
+          <dt>食前酒<span class="np" lang="ne">खानाअघिको मदिरा</span></dt>
+          <dd>鳳凰美田　果実酒<span class="np" lang="ne">होओ बिदेन फलफूलको मदिरा</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>前菜<span class="np" lang="ne">सुरुवाती परिकार</span></dt>
+          <dd>占地と白菜のお浸し<span class="np" lang="ne">दासीमा भिजाएको सिमेजी च्याउ र चिनियाँ बन्दाकोबी</span></dd>
+          <dd>棗の白和え　稲荷寿司　鶏の焦酢煮<span class="np" lang="ne">टोफुमा मोलेको नात्सुमे (जुजुबे फल)・इनारी सुशी・कोगासुनी शैलीमा पकाएको कुखुरा</span></dd>
+          <dd>伊達焼き玉子　胡桃と卯の花嶺岡和え<span class="np" lang="ne">दातेयाकी अण्डा・ओखर र ओकाराको मिनेओका-आए</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>吸物替り<span class="np" lang="ne">सफा सुपको सट्टा</span></dt>
+          <dd>虎河豚　湯波　菜の花<span class="np" lang="ne">टोराफुगु (पफर माछा)・युबा・नानोहनाको साग</span></dd>
+          <dd>河豚出汁　露生姜<span class="np" lang="ne">फुगुको दासी (झोल)・अदुवाको रस</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>強肴<span class="np" lang="ne">मुख्य साइड परिकार</span></dt>
+          <dd>蕎麦寿司<span class="np" lang="ne">सोबा चाउचाउको सुशी</span></dd>
+          <dd>卵焼き　海老　鰻　人参　隠元<span class="np" lang="ne">तामागोयाकी अण्डा・झिँगा・उनागी (ईल माछा)・गाजर・सिमी</span></dd>
+          <dd>蕎麦つゆ　山葵<span class="np" lang="ne">सोबाको झोल・वासाबी</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>蒸物<span class="np" lang="ne">बफाएको परिकार</span></dt>
+          <dd>霙蒸し<span class="np" lang="ne">मिजोरे-मुसी (कोरेको मुलासहित बफाएको)</span></dd>
+          <dd>とちぎゆめポークの清正煮　共地餡　山葵<span class="np" lang="ne">तोचिगी युमे पोर्कको कियोमासा-नी・उही झोलको बाक्लो सस・वासाबी</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>揚物<span class="np" lang="ne">तारेको परिकार</span></dt>
+          <dd>独活と鮑の天麩羅<span class="np" lang="ne">उदो (जापानी जंगली तरकारी) र आवाबी (एबालोन) को टेम्पुरा</span></dd>
+          <dd>柚子味噌　藻塩<span class="np" lang="ne">युजु मिसो・समुद्री नुन</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>焼物<span class="np" lang="ne">पोलेको परिकार</span></dt>
+          <dd>とちぎ和牛フィレ塩焼き<span class="np" lang="ne">नुन लगाएर पोलेको तोचिगी वाग्यु फिले</span></dd>
+          <dd>芹のお浸し　おろしポン酢<span class="np" lang="ne">दासीमा भिजाएको सेरी साग・कोरेको मुलासहितको पोन्जु</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>御飯<span class="np" lang="ne">भात</span></dt>
+          <dd>栃木県産コシヒカリ<span class="np" lang="ne">तोचिगीमा उब्जिएको कोसिहिकारी चामल</span></dd>
+          <dd>鯛の胡麻醤油　山葵　鰹出汁<span class="np" lang="ne">तिल र सोया ससमा राखेको ताइ माछा・वासाबी・कात्सुओबुसीको दासी</span></dd>
+          <dd>鹿尾菜蕃茄煮　とちぎ和牛時雨煮<span class="np" lang="ne">हिजिकी समुद्री झार र टमाटरको झोल परिकार・अदुवा र सोया ससमा पकाएको तोचिगी वाग्यु (सिगुरे-नी)</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>香物<span class="np" lang="ne">अचार</span></dt>
+          <dd>浅漬け　白菜　胡瓜　蕪　人参<span class="np" lang="ne">हल्का अचार・चिनियाँ बन्दाकोबी・काँक्रो・सलगम・गाजर</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>止椀<span class="np" lang="ne">अन्तिम मिसो सुप</span></dt>
+          <dd>赤みそ汁　なめこ　三ツ葉　山椒<span class="np" lang="ne">रातो मिसो सुप・नामेको च्याउ・मित्सुबा・सान्स्यो</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>甘味<span class="np" lang="ne">मिठाई</span></dt>
+          <dd>栃木県産苺と人参のシャーベット　天谷ミルクソース<span class="np" lang="ne">तोचिगीको स्ट्रबेरी र गाजरको शर्बत・आमातानी दूधको सस</span></dd>
+          <dd>熟成味醂琥珀寄せ　甘橙<span class="np" lang="ne">परिपक्व मिरिनको एम्बर जेली・सुन्तला</span></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 三が日 夕食 ===== -->
+  <section class="block menu-panel" id="sanganichi-dinner" data-menu="sanganichi-dinner">
+    <div class="menu-scroll">
+      <div class="menu-sheet">
+        <h2 class="menu-title">令和九年　三が日　お献立<span class="np" lang="ne">रेइवा नवौँ वर्ष・नयाँ वर्षका पहिला तीन दिनको बेलुकाको मेनु</span></h2>
+        <p class="menu-date">1月1日〜1月3日 夕食</p>
+
+        <dl class="menu-course">
+          <dt>食前酒<span class="np" lang="ne">खानाअघिको मदिरा</span></dt>
+          <dd>鳳凰美田　果実酒<span class="np" lang="ne">होओ बिदेन फलफूलको मदिरा</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>前菜<span class="np" lang="ne">सुरुवाती परिकार</span></dt>
+          <dd>占地と白菜のお浸し<span class="np" lang="ne">दासीमा भिजाएको सिमेजी च्याउ र चिनियाँ बन्दाकोबी</span></dd>
+          <dd>棗の白和え　稲荷寿司　鶏の焦酢煮<span class="np" lang="ne">टोफुमा मोलेको नात्सुमे (जुजुबे फल)・इनारी सुशी・कोगासुनी शैलीमा पकाएको कुखुरा</span></dd>
+          <dd>伊達焼き玉子　胡桃と卯の花嶺岡和え<span class="np" lang="ne">दातेयाकी अण्डा・ओखर र ओकाराको मिनेओका-आए</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>吸物<span class="np" lang="ne">सफा सुप</span></dt>
+          <dd>蛤真蒸<span class="np" lang="ne">हामागुरी (सिपी) को सिन्जो (नरम डल्लो)</span></dd>
+          <dd>陸鹿尾菜　日の出人参　露生姜<span class="np" lang="ne">ओकाहिजिकी साग・सूर्योदय आकारको गाजर・अदुवाको रस</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>果菜盛り<span class="np" lang="ne">काँचो माछा र तरकारीको थाल</span></dt>
+          <dd>真鯛　甘海老　汲み上げ湯波<span class="np" lang="ne">मादाइ (ताइ माछा)・आमाएबी (मीठो झिँगा)・ताजा युबा</span></dd>
+          <dd>芽甘藍　菜花　牛蒡　蕪<span class="np" lang="ne">ब्रसेल्स स्प्राउट्स・नानोहनाको साग・गोबो・सलगम</span></dd>
+          <dd>玉葱酢醤油漬け　二十日大根　小蕃茄<span class="np" lang="ne">सिरका र सोया ससमा भिजाएको प्याज・रातो मुला (रेडिस)・सानो टमाटर</span></dd>
+          <dd>大根　人参　胡瓜　生姜　山葵　芽紫蘇<span class="np" lang="ne">मुला・गाजर・काँक्रो・अदुवा・वासाबी・सिसोको मुना</span></dd>
+          <dd>蔵元小田屋もろみ醤油　味噌酢<span class="np" lang="ne">ओदाया ब्रुअरीको मोरोमी सोया सस・मिसो सिरका</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>焼物<span class="np" lang="ne">पोलेको परिकार</span></dt>
+          <dd>とちぎ和牛と馬鈴薯<span class="np" lang="ne">तोचिगी वाग्यु र आलु</span></dd>
+          <dd>山椒味噌　分葱<span class="np" lang="ne">सान्स्यो मिसो・वाकेगी (सानो हरियो प्याज)</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>揚物<span class="np" lang="ne">तारेको परिकार</span></dt>
+          <dd>豚と海老の錦巻揚げ<span class="np" lang="ne">सुँगुरको मासु र झिँगा बेरेर तारेको निसिकिमाकी</span></dd>
+          <dd>花甘藍　藻塩<span class="np" lang="ne">काउली・समुद्री नुन</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>煮物<span class="np" lang="ne">झोलमा पकाएको परिकार</span></dt>
+          <dd>とちぎ和牛の淡煮<span class="np" lang="ne">हल्का स्वादको झोलमा पकाएको तोचिगी वाग्यु</span></dd>
+          <dd>法蓮草　人参　平茸　胡麻ダレ<span class="np" lang="ne">पालुङ्गो・गाजर・कन्ये च्याउ・तिलको सस</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>食事<span class="np" lang="ne">भात</span></dt>
+          <dd>五目御飯<span class="np" lang="ne">गोमोकु भात (विभिन्न सामग्री मिसाएको भात)</span></dd>
+          <dd>干瓢　人参　蒟蒻　油揚げ　炒り玉子　青菜<span class="np" lang="ne">कान्प्यो (सुकाएको लौका)・गाजर・कोन्न्याकु・तारेको टोफु・भुटेको अण्डा・हरियो साग</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>香物<span class="np" lang="ne">अचार</span></dt>
+          <dd>浅漬け　白菜　胡瓜　蕪　人参<span class="np" lang="ne">हल्का अचार・चिनियाँ बन्दाकोबी・काँक्रो・सलगम・गाजर</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>止椀<span class="np" lang="ne">अन्तिम मिसो सुप</span></dt>
+          <dd>赤出汁　豆腐　三つ葉<span class="np" lang="ne">आकादासी (रातो मिसो सुप)・टोफु・मित्सुबा</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>甘味<span class="np" lang="ne">मिठाई</span></dt>
+          <dd>栃木県産苺と人参のシャーベット　天谷ミルクソース<span class="np" lang="ne">तोचिगीको स्ट्रबेरी र गाजरको शर्बत・आमातानी दूधको सस</span></dd>
+          <dd>熟成味醂琥珀寄せ　甘橙<span class="np" lang="ne">परिपक्व मिरिनको एम्बर जेली・सुन्तला</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>小菓子<span class="np" lang="ne">सानो मिठाई</span></dt>
+          <dd>丁字のボーロ　生姜の金平糖<span class="np" lang="ne">ल्वाङको बोरो बिस्कुट・अदुवाको कोम्पेइतो</span></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 三が日 朝食 ===== -->
+  <section class="block menu-panel" id="sanganichi-breakfast" data-menu="sanganichi-breakfast">
+    <div class="menu-scroll">
+      <div class="menu-sheet">
+        <h2 class="menu-title">令和九年　三が日　朝食　お献立<span class="np" lang="ne">रेइवा नवौँ वर्ष・नयाँ वर्षका पहिला तीन दिनको बिहानको मेनु</span></h2>
+        <p class="menu-date">1月1日〜1月3日 朝食</p>
+
+        <dl class="menu-course">
+          <dt>小鉢<span class="np" lang="ne">साना कचौराका परिकार</span></dt>
+          <dd>自家製切り干し大根　湯波蒟蒻田舎煮<span class="np" lang="ne">घरमै बनाएको सुकाएको मुला (किरिबोसी दाइकोन)・युबा र कोन्न्याकुको गाउँले शैलीको झोल परिकार</span></dd>
+          <dd>伊達巻玉子　栗きんとん　赤飯<span class="np" lang="ne">दातेमाकी अण्डा・कुरिकिन्तोन (मीठो चेस्टनट)・सेकिहान (रातो सिमीसहितको भात)</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>きょうのお野菜<span class="np" lang="ne">आजको तरकारी</span></dt>
+          <dd>大根　人参　胡瓜　レタス　赤パプリカ　黄パプリカ　トレビス<span class="np" lang="ne">मुला・गाजर・काँक्रो・लेट्युस・रातो क्याप्सिकम・पहेँलो क्याप्सिकम・ट्रेभिस (रातो चिकोरी)</span></dd>
+          <dd>水菜　サニーレタス　レッドビート　ピノグリーン　ルッコラ<span class="np" lang="ne">मिजुना साग・सनी लेट्युस・रातो बिट・पिनो ग्रिन・रुकोला</span></dd>
+          <dd>コスレタス　ターサイ　レッドマスタード　エンダイブ　法蓮草<span class="np" lang="ne">कोस लेट्युस・तात्साई साग・रातो तोरीको साग・एन्डाइभ・पालुङ्गो</span></dd>
+          <dd>カイワレ　大葉　ラディッシュ　三つ葉　トマト　ブロッコリー<span class="np" lang="ne">काइवारे (मुलाको टुसा)・ओओबा (सिसो पात)・रेडिस・मित्सुबा・टमाटर・ब्रोकाउली</span></dd>
+          <dd>エリンギ　南瓜　赤隠元豆　白隠元豆　青大豆　蒸し鶏　油揚げ　若布<span class="np" lang="ne">एरिन्गी च्याउ・फर्सी・रातो सिमी・सेतो सिमी・हरियो भटमास・बफाएको कुखुरा・तारेको टोफु・वाकामे समुद्री झार</span></dd>
+          <dd>白木耳　杉海苔　鮪節　南瓜の種　パルミジャーノ・レッジャーノ<span class="np" lang="ne">सेतो किकुरागे च्याउ・सुगिनोरी समुद्री झार・सुकाएको टुना माछाको टुक्रा (मागुरोबुसी)・फर्सीको बीउ・पार्मिजानो रेजानो चिज</span></dd>
+          <dd>紫蘇ドレッシング　人参のドレッシング　マルドン・シーソルト<span class="np" lang="ne">सिसो ड्रेसिङ・गाजरको ड्रेसिङ・माल्डन समुद्री नुन</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>煮物<span class="np" lang="ne">झोलमा पकाएको परिकार</span></dt>
+          <dd>リコッタチーズの卵焼き<span class="np" lang="ne">रिकोटा चिजसहितको तामागोयाकी अण्डा</span></dd>
+          <dd>銀餡　生姜<span class="np" lang="ne">गिन-आन (सफा दासीको बाक्लो सस)・अदुवा</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>焼物<span class="np" lang="ne">पोलेको परिकार</span></dt>
+          <dd>鰈幽庵焼き<span class="np" lang="ne">युआन ससमा (सोया सस, मिरिन, युजु) पोलेको कारेई माछा</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>お雑煮<span class="np" lang="ne">ओजोनी (नयाँ वर्षको मोची सुप)</span></dt>
+          <dd>丸餅　大根　人参　鶏肉　柚子　三つ葉<span class="np" lang="ne">गोलो मोची・मुला・गाजर・कुखुराको मासु・युजु・मित्सुबा</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>御飯<span class="np" lang="ne">भात</span></dt>
+          <dd>栃木県産コシヒカリ<span class="np" lang="ne">तोचिगीमा उब्जिएको कोसिहिकारी चामल</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>香物<span class="np" lang="ne">अचार</span></dt>
+          <dd>大根　梅干し　伽羅蕗<span class="np" lang="ne">मुला・उमेबोसी (नुनमा राखेको उमे फल)・क्याराबुकी (सोया ससमा पकाएको फुकीको डाँठ)</span></dd>
+        </dl>
+
+        <dl class="menu-course">
+          <dt>水菓子<span class="np" lang="ne">फलफूल र मिठाई</span></dt>
+          <dd>とちあいか　椰子羹　キウイフルーツ<span class="np" lang="ne">तोचिआइका स्ट्रबेरी・नरिवलको जेली (योकान)・किवी</span></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="fab-stack">
+  <button class="fab" id="btn-top" aria-label="上へ"><svg viewBox="0 0 24 24"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8L6.4 13.4 5 12l7-7z"/></svg></button>
+  <button class="fab secondary" id="btn-home" aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M12 3l9 8-1.5 1.3L19 11.5V20a1 1 0 0 1-1 1h-5v-6H11v6H6a1 1 0 0 1-1-1v-8.5L4.5 12.3 3 11l9-8z"/></svg></button>
+</div>
+
+<script>
+  // タブ切り替え
+  const tabs = [...document.querySelectorAll('.menu-tab')];
+  const panels = [...document.querySelectorAll('.menu-panel')];
+  function showMenu(key){
+    tabs.forEach(t => { const on = t.dataset.menu === key; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+    panels.forEach(p => p.classList.toggle('active', p.dataset.menu === key));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => {
+    showMenu(t.dataset.menu);
+    history.replaceState(null, '', '#' + t.dataset.menu);
+  }));
+
+  // 初期表示：URLの # があればそれ、なければ日付で自動選択
+  (function(){
+    const hash = location.hash.slice(1);
+    if (panels.some(p => p.dataset.menu === hash)) { showMenu(hash); return; }
+    const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    if (m === 1 && day <= 3) {
+      showMenu(d.getHours() < 11 ? 'sanganichi-breakfast' : 'sanganichi-dinner');
+    } else {
+      showMenu('omisoka');
+    }
+  })();
+
+  document.getElementById('btn-top').addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+  const HOME = location.hostname.endsWith('github.io') ? '/fudotaki-manual/' : '../index.html';
+  document.getElementById('btn-home').addEventListener('click', () => { location.href = HOME; });
+</script>
+</body>
+</html>
