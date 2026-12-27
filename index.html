@@ -172,6 +172,13 @@
       font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans Devanagari", system-ui, sans-serif;
     }
 
+    .news-body {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
     .news-date {
       display: block;
       font-size: 0.72rem;
@@ -303,6 +310,10 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 11.5h14a7 7 0 0 1-14 0ZM8.2 15.5h7.6M9 7.3c0-.9.7-1.4.7-2.2M12 7.3c0-.9.7-1.4.7-2.2M15 7.3c0-.9.7-1.4.7-2.2' fill='none' stroke='%232747a7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
 
+    a[href="pages/drink-guide.html"] .icon-box::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 8.5h10V19a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 6 19ZM16 11h2.2a1.8 1.8 0 0 1 1.8 1.8v2.4a1.8 1.8 0 0 1-1.8 1.8H16M9.3 12v5M12.7 12v5M6 8.5a2.3 2.3 0 0 1 1.2-4.2A3.4 3.4 0 0 1 13.4 4 2.4 2.4 0 0 1 16 8.5' fill='none' stroke='%232747a7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
     a[href="pages/breakfast-guide.html"] .icon-box::before {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.8' fill='none' stroke='%23c56f11' stroke-width='1.6'/%3E%3Cpath d='M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6' fill='none' stroke='%23c56f11' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
     }
@@ -365,6 +376,25 @@
       font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans Devanagari", system-ui, sans-serif;
     }
 
+    a[href="pages/drink-guide.html"] .card-ne {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #4a3a40;
+    }
+
+    .card-new {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--acc-dinner);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      vertical-align: middle;
+    }
+
     .arrow {
       flex-shrink: 0;
       color: #d4b2bb;
@@ -418,6 +448,16 @@
       <img src="assets/img/top/top2.jpg?v=3" alt="不動滝の案内画像">
     </div>
 
+    <a class="news" href="pages/drink-guide.html">
+      <span class="news-badge">NEW</span>
+      <span class="news-text">
+        「飲み物の案内」ページができました
+        <span class="news-ne" lang="ne">"पेय पदार्थको जानकारी" पेज तयार भयो</span>
+        <span class="news-body">飲み物メニュー、ハイボールの作り方、注文メモの書き方は、このページにあります。</span>
+        <span class="news-ne" lang="ne">पेय मेनु, हाइबोल बनाउने तरिका र अर्डर लेख्ने तरिका यस पेजमा छन्।</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
     <a class="news" href="pages/newyear-menu.html">
       <span class="news-badge">NEW</span>
       <span class="news-text">
@@ -473,6 +513,16 @@
           <span class="card-kana">ゆうしょく あんない</span>
           <span class="card-ja">夕食案内</span>
           <span class="card-ne">बेलुकाको भोजन जानकारी</span>
+        </div>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+
+      <a href="pages/drink-guide.html" class="card type-dinner">
+        <div class="icon-box" aria-hidden="true"></div>
+        <div class="text-box">
+          <span class="card-kana">🍺 のみものの あんない</span>
+          <span class="card-ja">飲み物の案内</span>
+          <span class="card-ne" lang="ne">पेय पदार्थको जानकारी <span class="card-new">NEW</span></span>
         </div>
         <span class="arrow" aria-hidden="true">›</span>
       </a>

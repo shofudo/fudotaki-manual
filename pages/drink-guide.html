@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ja">
+<head><link rel="stylesheet" href="/fudotaki-manual/assets/css/theme.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>のみものの あんない / 飲み物の案内 / पेय पदार्थको जानकारी</title>
+<style>
+  :root{--bg:#f4efe8;--bg-soft:#fbf7f1;--card:rgba(255,251,245,.82);--ink:#241d1a;--muted:#75655b;--muted-2:#8b7b70;--acc:#7b3f35;--acc-2:#b18a56;--bd:rgba(97,71,54,.18);--line:rgba(97,71,54,.1);--radius:28px;--radius-sm:16px;--maxw:1080px;--shadow:0 18px 50px rgba(36,29,26,.08)}
+  html,body{margin:0;padding:0;color:var(--ink);font-family:"Noto Sans JP","Noto Sans Devanagari","Yu Gothic UI","Segoe UI",sans-serif;line-height:1.8;scroll-behavior:smooth;background:radial-gradient(circle at top left, rgba(177,138,86,.14), transparent 32%),radial-gradient(circle at 85% 18%, rgba(123,63,53,.08), transparent 24%),linear-gradient(180deg,#f9f5ef 0%,#f3ede6 100%)}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),repeating-linear-gradient(90deg,transparent 0 39px,rgba(123,63,53,.018) 39px 40px);opacity:.5}
+  header{position:sticky;top:0;z-index:20;background:rgba(248,243,236,.82);backdrop-filter:saturate(150%) blur(16px);border-bottom:1px solid var(--line)}
+  header .in{max-width:var(--maxw);margin:auto;display:flex;gap:12px;align-items:center;padding:14px 20px}
+  header a,header .brand{color:var(--acc);text-decoration:none;font-weight:600;letter-spacing:.04em}
+  header .brand{margin-inline:auto;color:var(--ink);font-family:"Times New Roman",Georgia,serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:.12em}
+  header .btn{padding:9px 14px;border:1px solid var(--bd);border-radius:999px;background:rgba(255,255,255,.65);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+  header .btn:hover{background:#fff;border-color:rgba(123,63,53,.3);transform:translateY(-1px)}
+  main{max-width:var(--maxw);margin:28px auto 72px;padding:0 18px;position:relative;z-index:1}
+  .block{margin:22px 0;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+  .block .head{display:flex;align-items:center;gap:8px;padding:22px 28px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.08))}
+  .block .head h2{margin:0;font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:700;letter-spacing:.03em}
+  .block .body{padding:24px 28px 28px}
+  .block p,.block li{margin:.75em 0}
+  .block ol{padding-left:1.4em;margin:0}
+  .block .note{color:var(--muted);font-size:.94em}
+  .triple{display:block}
+  .jp-main{display:block;font-weight:700;line-height:1.55}
+  .subcopy{display:block;margin-top:4px;font-size:.82rem;line-height:1.6;color:var(--muted);font-weight:500}
+  .subcopy .sep{opacity:.55;padding:0 .35em}
+  .subcopy .np{color:var(--muted-2);font-family:"Noto Sans Devanagari","Noto Sans JP",sans-serif}
+  .triple .jp-main{font-size:1rem}
+  .triple .subcopy{font-size:.84rem}
+  header .btn .jp-main{font-size:.96rem}
+  header .btn .subcopy{font-size:.68rem;line-height:1.45}
+  .menu-heading{margin:28px 0 14px;padding-left:14px;border-left:2px solid #b18a56;font-size:1.05rem;color:#241d1a;letter-spacing:.06em;font-family:"Times New Roman",Georgia,serif}
+  .menu-acc{margin-bottom:12px;border:1px solid rgba(97,71,54,.14);border-radius:20px;background:rgba(255,252,247,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);overflow:hidden}
+  .menu-acc summary{padding:16px 18px;font-weight:700;cursor:pointer;list-style:none;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,248,241,.28));display:flex;justify-content:space-between;align-items:center;gap:12px;letter-spacing:.04em}
+  .menu-acc summary::-webkit-details-marker{display:none}
+  .menu-acc[open] summary{border-bottom:1px solid rgba(97,71,54,.1)}
+  .menu-acc summary::after{content:"▼";font-size:10px;color:#9ca3af}
+  .menu-acc[open] summary::after{transform:rotate(180deg)}
+  .menu-content{padding:4px 18px 12px}
+  .menu-content ul{margin:0;padding:0;list-style:none}
+  .menu-content li{padding:12px 0;border-bottom:1px solid rgba(97,71,54,.08);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .menu-content li:last-child{border-bottom:none}
+  .menu-content li b{font-size:15px;color:#241d1a;font-weight:600}
+  .tag{background:rgba(177,138,86,.12);color:#7b3f35;font-size:12px;font-weight:700;padding:5px 9px;border:1px solid rgba(177,138,86,.24);border-radius:999px;white-space:nowrap}
+  .tag:empty{display:none}
+  .highball-card{display:block;margin-top:18px;padding:22px 20px;background:linear-gradient(135deg, rgba(123,63,53,.95), rgba(64,36,31,.95));border:1px solid rgba(255,250,243,.25);border-radius:22px;text-decoration:none;color:#fff9f2;box-shadow:0 18px 36px rgba(64,36,31,.18)}
+  .highball-card .jp-main,.highball-card .subcopy{color:#fff9f2}
+  .highball-card .subcopy{color:#f5ddd4}
+  .fab-wrap{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;flex-direction:column;gap:10px}
+  .fab{width:52px;height:52px;border-radius:18px;border:1px solid var(--bd);background:rgba(255,251,245,.88);box-shadow:0 18px 30px rgba(36,29,26,.14);display:grid;place-items:center;text-decoration:none;color:var(--acc-2);opacity:0;transform:translateY(10px);transition:opacity .2s ease, transform .2s ease, background .2s ease}
+  .fab svg{width:22px;height:22px}
+  .fab.show{opacity:1;transform:none}
+  .fab:hover{background:#fff}
+  .fab:active{transform:scale(.97)}
+  @media (max-width:780px){.block .head{padding:18px 20px 14px}.block .body{padding:20px}.subcopy{font-size:.76rem}.menu-content li{align-items:flex-start}.tag{white-space:normal}}
+
+  /* 注文メモの説明内だけに適用するスタイル */
+  .order-guide{margin-top:24px;scroll-margin-top:100px}
+  .order-guide summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .order-guide summary .jp-main,.order-guide summary .subcopy{grid-column:1}
+  .order-guide summary::after{grid-column:2;grid-row:1 / 3}
+  .order-guide .subcopy{font-size:.9rem}
+  .order-guide .og-figure{margin:20px 0;padding:16px;border:1px solid var(--bd);border-radius:16px;background:#f7f2e9}
+  .order-guide .og-example-layout{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;gap:24px;max-width:760px;margin:auto}
+  .order-guide .og-example{display:block;width:100%;max-width:320px;height:auto;margin:auto;font-family:"Noto Sans JP","Yu Gothic UI",sans-serif}
+  .order-guide .og-legend{margin:0;font-size:1rem}
+  .order-guide .og-legend dt{font-weight:700;color:var(--acc)}
+  .order-guide .og-legend dd{margin:4px 0 20px}
+  .order-guide .og-legend dd:last-child{margin-bottom:0}
+  .order-guide figcaption{margin-top:16px}
+  .order-guide figcaption .np{display:block;margin-top:6px}
+  .order-guide .og-key{padding:14px 16px;border-left:3px solid var(--acc-2);background:rgba(177,138,86,.1);border-radius:0 10px 10px 0}
+  .order-guide .og-tallies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:560px;margin:16px auto 20px}
+  .order-guide .og-tally{padding:8px 2px;border:1px solid var(--bd);border-radius:12px;text-align:center;background:#fffefa}
+  .order-guide .og-tally svg{display:block;width:100%;max-width:74px;margin:auto}
+  .order-guide .og-tally b{display:block;color:#306e66;font-size:18px}
+  @media(max-width:600px){.order-guide .og-example-layout{grid-template-columns:minmax(0,1fr);gap:20px}.order-guide .menu-content{padding:4px 12px 12px}.order-guide .og-figure{padding:12px}.order-guide .og-tallies{gap:5px}}
+
+  /* 飲み物ページ専用：タイトル帯と大きな目次ボタン */
+  .page-title{max-width:var(--maxw);margin:28px auto 0;padding:24px 28px;box-sizing:border-box;border-radius:36px;background:linear-gradient(135deg,#7b3f35,#40241f);box-shadow:var(--shadow);position:relative;z-index:1}
+  .page-title .jp-main{font-size:clamp(1.3rem,2.4vw,1.7rem);color:#fffaf3;letter-spacing:.06em}
+  .page-title .subcopy,.page-title .subcopy .np{font-size:1rem;color:#f0e6df}
+  .block{scroll-margin-top:100px}
+  .drink-toc{display:grid;gap:14px}
+  .drink-toc .highball-card{margin-top:0}
+  .drink-toc .jp-main{font-size:1.25rem}
+  .drink-toc .subcopy{font-size:1rem}
+  .drink-toc .subcopy .np{color:#fff9f2}
+  @media(max-width:1116px){.page-title{margin-left:18px;margin-right:18px}}
+  @media(max-width:420px){header .in{padding:12px 14px;gap:8px}header .brand{font-size:.85rem;letter-spacing:.06em}}
+  @media(max-width:780px){.page-title{margin-top:18px;padding:18px 20px;border-radius:28px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="btn triple" id="btn-home" href="../index.html">
+      <span class="jp-main">← とっぷ</span>
+      <span class="subcopy">← トップ<span class="sep">/</span><span class="np">← शीर्ष</span></span>
+    </a>
+    <span class="brand">drink-guide</span>
+    <a class="btn triple" href="#toc">
+      <span class="jp-main">もくじ</span>
+      <span class="subcopy">目次<span class="sep">/</span><span class="np">विषयसूची</span></span>
+    </a>
+  </div>
+</header>
+
+<div class="page-title triple">
+  <span class="jp-main">🍺 のみものの あんない</span>
+  <span class="subcopy">飲み物の案内<span class="sep">/</span><span class="np" lang="ne">पेय पदार्थको जानकारी</span></span>
+</div>
+
+<main>
+  <section class="block" id="toc">
+    <div class="head"><h2 class="triple"><span class="jp-main">📑 もくじ</span><span class="subcopy">目次<span class="sep">/</span><span class="np">विषयसूची</span></span></h2></div>
+    <div class="body">
+      <div class="drink-toc">
+      <a href="highball.html" class="highball-card triple">
+        <span class="jp-main">🥃 ハイボール を たのまれたら</span>
+        <span class="subcopy">🥃 ハイボールを頼まれたら<span class="sep">/</span><span class="np">🥃 यदि हाइबोल अर्डर आयो भने</span></span>
+        <span class="subcopy">（ここ を おして かくにん）<span class="sep">/</span><span class="np">(यहाँ थिचेर पुष्टि गर्नुहोस्)</span></span>
+      </a>
+        <a href="#drink-menu" class="highball-card triple">
+          <span class="jp-main">🍶 のみもの メニュー</span>
+          <span class="subcopy">🍶 飲み物メニュー<span class="sep">/</span><span class="np" lang="ne">🍶 पेय मेनु</span></span>
+        </a>
+        <a href="#memo-guide" class="highball-card triple">
+          <span class="jp-main">📝 ちゅうもんメモの かきかた</span>
+          <span class="subcopy">📝 注文メモの書き方<span class="sep">/</span><span class="np" lang="ne">📝 अर्डर लेख्ने तरिका</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="drink-menu">
+    <div class="body">
+      <div style="margin-top:20px;">
+        <h3 class="menu-heading triple"><span class="jp-main">🥤 のみもの メニュー</span><span class="subcopy">🥤 飲み物メニュー<span class="sep">/</span><span class="np">🥤 पेय मेनु</span></span></h3>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">🍺 ビール</span><span class="subcopy">🍺 ビール<span class="sep">/</span><span class="np">🍺 बियर</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">なまビール（350ml）</span><span class="subcopy">生ビール（350ml）<span class="sep">/</span><span class="np">ड्राफ्ट बियर (350ml)</span></span></b> <span class="tag">なまG（ﾅﾏG）</span></li>
+              <li><b><span class="jp-main">ひとくちなまびーる（180ml）</span><span class="subcopy">ひとくち生ビール（180ml）<span class="sep">/</span><span class="np">सानो ड्राफ्ट बियर (180ml)</span></span></b> <span class="tag">ひとくちなま（ﾋﾄｸﾁﾅﾏ）</span></li>
+              <li><b><span class="jp-main">Nikko Belgian Beer Deux</span><span class="subcopy">Nikko Belgian Beer Deux<span class="sep">/</span><span class="np">निक्को बेल्जियन बियर ड्यु</span></span></b> <span class="tag">ベルジャン</span></li>
+              <li><b><span class="jp-main">プレミアムモルツ（500ml）</span><span class="subcopy">プレミアムモルツ（500ml）<span class="sep">/</span><span class="np">प्रिमियम माल्ट्स (500ml)</span></span></b> <span class="tag">モルツ</span></li>
+              <li><b><span class="jp-main">アサヒスーパードライ（500ml）</span><span class="subcopy">アサヒスーパードライ（500ml）<span class="sep">/</span><span class="np">असाही सुपर ड्राइ (500ml)</span></span></b> <span class="tag">アサヒ</span></li>
+              <li><b><span class="jp-main">キリンいちばんしぼり（500ml）</span><span class="subcopy">キリン一番搾り（500ml）<span class="sep">/</span><span class="np">किरिन इचिबान शिबोरी (500ml)</span></span></b> <span class="tag">キリン</span></li>
+              <li><b><span class="jp-main">ドライゼロ（ノンアルコールビール）（334ml）</span><span class="subcopy">ドライゼロ（ノンアルコールビール）（334ml）<span class="sep">/</span><span class="np">ड्राइ जिरो, नन-अल्कोहल बियर (334ml)</span></span></b> <span class="tag">ドライゼロ</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">スパークリングワイン</span><span class="subcopy">スパークリングワイン<span class="sep">/</span><span class="np">स्पार्कलिङ वाइन</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">ヴーヴ・デュ・ヴェルネイ ブリュット（200ml）</span><span class="subcopy">ヴーヴ・デュ・ヴェルネイ ブリュット（200ml）<span class="sep">/</span><span class="np">वूव डु वेरने ब्रुट (200ml)</span></span></b> <span class="tag">SW</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">🥃 ウイスキー</span><span class="subcopy">🥃 ウイスキー<span class="sep">/</span><span class="np">🥃 व्हिस्की</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">チタ</span><span class="subcopy">知多<span class="sep">/</span><span class="np">चिता</span></span></b> <span class="tag">ちた</span></li>
+              <li><b><span class="jp-main">ヨイチ</span><span class="subcopy">余市<span class="sep">/</span><span class="np">योइची</span></span></b> <span class="tag">よいち</span></li>
+              <li><b><span class="jp-main">イチローズモルト</span><span class="subcopy">イチローズモルト<span class="sep">/</span><span class="np">इचिरोज मोल्ट</span></span></b><span class="tag">イチローズ</span></li>
+              <li><b><span class="jp-main">バランタイン 17ねん</span><span class="subcopy">バランタイン 17年<span class="sep">/</span><span class="np">बालेन्टाइन 17 वर्ष</span></span></b><span class="tag">バランタイン</span></li>
+              <li class="note"><span class="jp-main">※ ハイボール・ロック・みずわり</span><span class="subcopy">※ ハイボール・ロック・水割り<span class="sep">/</span><span class="np">※ हाइबोल, रक्स, वा पानी मिसाएर</span></span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">🍶 じゅんまいぎんじょうしゅ</span><span class="subcopy">🍶 純米吟醸酒<span class="sep">/</span><span class="np">🍶 जुन्माइ गिन्जो साके</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">ほうおうびでん [とちぎけん おやまし] カラフェ（330ml）</span><span class="subcopy">鳳凰美田 [栃木県 小山市] カラフェ（330ml）<span class="sep">/</span><span class="np">होओबिदेन [तोचिगी प्रान्त, ओयामा सहर] कराफ (330ml)</span></span></b> <span class="tag">びでんカラフェ</span></li>
+              <li><b><span class="jp-main">ほうおうびでん [とちぎけん おやまし] ひとくちぐらす（50ml）</span><span class="subcopy">鳳凰美田 [栃木県 小山市] ひとくちグラス（50ml）<span class="sep">/</span><span class="np">होओबिदेन [तोचिगी प्रान्त, ओयामा सहर] सानो गिलास (50ml)</span></span></b> <span class="tag">ひとくちびでん（ﾋﾄｸﾁﾋﾞﾃﾞﾝ）</span></li>
+              <li><b><span class="jp-main">ちゅうあい [とちぎけん やいたし] カラフェ（330ml）</span><span class="subcopy">忠愛 [栃木県 矢板市] カラフェ（330ml）<span class="sep">/</span><span class="np">चुआइ [तोचिगी प्रान्त, याइता सहर] कराफ (330ml)</span></span></b> <span class="tag">せんきんカラフェ（ｾﾝｷﾝｶﾗﾌｪ）</span></li>
+              <li><b><span class="jp-main">ちゅうあい [とちぎけん やいたし] ひとくちぐらす（50ml）</span><span class="subcopy">忠愛 [栃木県 矢板市] ひとくちグラス（50ml）<span class="sep">/</span><span class="np">चुआइ [तोचिगी प्रान्त, याइता सहर] सानो गिलास (50ml)</span></span></b> <span class="tag">ひとくちせんきん（ﾋﾄｸﾁｾﾝｷﾝ）</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">🍶 にほんしゅ（にほんしゅ）</span><span class="subcopy">🍶 日本酒<span class="sep">/</span><span class="np">🍶 जापानी साके</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">さわひめ</span><span class="subcopy">澤姫<span class="sep">/</span><span class="np">सावाहिमे</span></span></b> <span class="tag">さわひめ</span></li>
+              <li><b><span class="jp-main">そうほまれ</span><span class="subcopy">惣誉<span class="sep">/</span><span class="np">सोहोमारे</span></span></b> <span class="tag">そうほまれ</span></li>
+              <li><b><span class="jp-main">しきざくら（あまくち）</span><span class="subcopy">四季桜（甘口）<span class="sep">/</span><span class="np">शिकिजाकुरा (मिठो स्वाद)</span></span></b> <span class="tag">あまくち（アマクチ）</span></li>
+              <li><b><span class="jp-main">しきざくら（からくち）</span><span class="subcopy">四季桜（辛口）<span class="sep">/</span><span class="np">शिकिजाकुरा (ड्राइ स्वाद)</span></span></b> <span class="tag">からくち（カラクチ）</span></li>
+              <li><b><span class="jp-main">だいな ちょうからくち +10（180ml）</span><span class="subcopy">大那 超辛口 +10（180ml）<span class="sep">/</span><span class="np">दाइना सुपर ड्राइ +10 (180ml)</span></span></b> <span class="tag">だいな（ダイナ）</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">🍑 かじつしゅ（かじつしゅ）</span><span class="subcopy">🍑 果実酒<span class="sep">/</span><span class="np">🍑 फलको मदिरा</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">ほうおうびでん じゅくせい うめしゅ</span><span class="subcopy">鳳凰美田 熟成梅酒<span class="sep">/</span><span class="np">होओबिदेन परिपक्व प्लम लिकर</span></span></b> <span class="tag">うめ（ウメ）</span></li>
+              <li><b><span class="jp-main">ほうおうびでん ゆずしゅ</span><span class="subcopy">鳳凰美田 柚子酒<span class="sep">/</span><span class="np">होओबिदेन युजु लिकर</span></span></b> <span class="tag">ゆず（ユズ）</span></li>
+              <li><b><span class="jp-main">ほうおうびでん かんじゅく もも</span><span class="subcopy">鳳凰美田 完熟もも<span class="sep">/</span><span class="np">होओबिदेन पाकेको आरु लिकर</span></span></b> <span class="tag">もも（モモ）</span></li>
+              <li class="note"><span class="jp-main">※ ロック・ソーダ・みずわり・おゆわり</span><span class="subcopy">※ ロック・ソーダ・水割り・お湯割り<span class="sep">/</span><span class="np">※ रक्स, सोडा, पानी, वा तातो पानीसँग</span></span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">🍷 ワイン</span><span class="subcopy">🍷 ワイン<span class="sep">/</span><span class="np">🍷 वाइन</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">あかわいん グラス</span><span class="subcopy">赤ワイン グラス<span class="sep">/</span><span class="np">रातो वाइन, गिलास</span></span></b> <span class="tag">あかG（アカG）</span></li>
+              <li><b><span class="jp-main">しろわいん グラス</span><span class="subcopy">白ワイン グラス<span class="sep">/</span><span class="np">सेतो वाइन, गिलास</span></span></b> <span class="tag">しろG（シロG）</span></li>
+              <li><b><span class="jp-main">ろぜわいん グラス</span><span class="subcopy">ロゼワイン グラス<span class="sep">/</span><span class="np">रोसे वाइन, गिलास</span></span></b> <span class="tag">ろぜG（ロゼG）</span></li>
+              <li><b><span class="jp-main">おれんじわいん グラス</span><span class="subcopy">オレンジワイン グラス<span class="sep">/</span><span class="np">अरेन्ज वाइन, गिलास</span></span></b> <span class="tag">おれんじG（オレンジG）</span></li>
+              <li><b><span class="jp-main">あかわいん デカンタ</span><span class="subcopy">赤ワイン デカンタ<span class="sep">/</span><span class="np">रातो वाइन, डेकान्टा</span></span></b> <span class="tag">あかD（アカD）</span></li>
+              <li><b><span class="jp-main">しろわいん デカンタ</span><span class="subcopy">白ワイン デカンタ<span class="sep">/</span><span class="np">सेतो वाइन, डेकान्टा</span></span></b> <span class="tag">しろD（シロD）</span></li>
+              <li><b><span class="jp-main">ろぜわいん デカンタ</span><span class="subcopy">ロゼワイン デカンタ<span class="sep">/</span><span class="np">रोसे वाइन, डेकान्टा</span></span></b> <span class="tag">ろぜD（ロゼD）</span></li>
+              <li><b><span class="jp-main">おれんじわいん デカンタ</span><span class="subcopy">オレンジワイン デカンタ<span class="sep">/</span><span class="np">अरेन्ज वाइन, डेकान्टा</span></span></b> <span class="tag">おれんじD（オレンジD）</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">🍶 しょうちゅう（しょうちゅう）</span><span class="subcopy">🍶 焼酎<span class="sep">/</span><span class="np">🍶 शोचु</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">てんしの ゆうわく（いも）</span><span class="subcopy">天使の誘惑（芋）<span class="sep">/</span><span class="np">तेन्शि नो युवाकु (मीठो आलु)</span></span></b> <span class="tag">てんし（テンシ）</span></li>
+              <li><b><span class="jp-main">さとうくろ（いも）</span><span class="subcopy">佐藤 黒（芋）<span class="sep">/</span><span class="np">सातो कुरो (मीठो आलु)</span></span></b> <span class="tag">さとう（サトウ）</span></li>
+              <li><b><span class="jp-main">とみのほうざん（いも）</span><span class="subcopy">富乃宝山（芋）<span class="sep">/</span><span class="np">तोमिनो होउजान (मीठो आलु)</span></span></b> <span class="tag">とみの（トミノ）</span></li>
+              <li><b><span class="jp-main">くろきりしま（いも）</span><span class="subcopy">黒霧島（芋）<span class="sep">/</span><span class="np">कुरोकिरिशिमा (मीठो आलु)</span></span></b> <span class="tag">くろきり（クロキリ）</span></li>
+              <li><b><span class="jp-main">きっちょむ（むぎ）</span><span class="subcopy">吉四六（麦）<span class="sep">/</span><span class="np">किच्चोमु (जौ)</span></span></b> <span class="tag">きっちょむ（キッチョム）</span></li>
+              <li class="note"><span class="jp-main">※ ロック・ソーダ・みずわり・おゆわり</span><span class="subcopy">※ ロック・ソーダ・水割り・お湯割り<span class="sep">/</span><span class="np">※ रक्स, सोडा, पानी, वा तातो पानीसँग</span></span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">サワー・カクテル</span><span class="subcopy">サワー・カクテル<span class="sep">/</span><span class="np">सावर र ककटेल</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">れもんさわー</span><span class="subcopy">レモンサワー<span class="sep">/</span><span class="np">लेमन सावर</span></span></b> <span class="tag">れもんS</span></li>
+              <li><b><span class="jp-main">カシスみかん</span><span class="subcopy">カシスみかん<span class="sep">/</span><span class="np">कासिस मिकान</span></span></b> <span class="tag">カシスみかん</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="menu-acc">
+          <summary class="triple"><span class="jp-main">🍹 ソフトドリンク</span><span class="subcopy">🍹 ソフトドリンク<span class="sep">/</span><span class="np">🍹 सफ्ट ड्रिंक</span></span></summary>
+          <div class="menu-content">
+            <ul>
+              <li><b><span class="jp-main">しまなみ みかんじゅーす</span><span class="subcopy">しまなみみかんジュース<span class="sep">/</span><span class="np">शिमानामी मिकान जुस</span></span></b> <span class="tag">みかんJ</span></li>
+              <li><b><span class="jp-main">COCOファームワイナリー ぶどうじゅーす</span><span class="subcopy">COCOファームワイナリー ぶどうジュース<span class="sep">/</span><span class="np">COCO फार्म वाइनरी अंगुर जुस</span></span></b> <span class="tag">ぶどうJ</span></li>
+              <li><b><span class="jp-main">おれんじじゅーす</span><span class="subcopy">オレンジジュース<span class="sep">/</span><span class="np">अरेन्ज जुस</span></span></b> <span class="tag">おれんじJ</span></li>
+              <li><b><span class="jp-main">さいだー</span><span class="subcopy">サイダー<span class="sep">/</span><span class="np">साइडर</span></span></b> <span class="tag">さいだー</span></li>
+              <li><b><span class="jp-main">ジンジャーエール</span><span class="subcopy">ジンジャーエール<span class="sep">/</span><span class="np">जिन्जर एले</span></span></b> <span class="tag">ジンジャーエール</span></li>
+              <li><b><span class="jp-main">コーラ</span><span class="subcopy">コーラ<span class="sep">/</span><span class="np">कोला</span></span></b> <span class="tag">コーラ</span></li>
+              <li><b><span class="jp-main">ウーロンちゃ</span><span class="subcopy">ウーロン茶<span class="sep">/</span><span class="np">ऊलोंग चिया</span></span></b> <span class="tag">ウーロン</span></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <details class="menu-acc">
+        <summary class="triple"><span class="jp-main">そのほか</span><span class="subcopy">その他<span class="sep">/</span><span class="np">अन्य</span></span></summary>
+        <div class="menu-content">
+          <ul>
+            <li><b><span class="jp-main">じかせい ほんからすみ</span><span class="subcopy">自家製本からすみ<span class="sep">/</span><span class="np">घरमै बनाएको करासुमि</span></span></b> <span class="tag">からすみ</span></li>
+            <li><b><span class="jp-main">あゆしょうゆそば（10-15ふん かかります）</span><span class="subcopy">鮎醤油そば（10-15分かかります）<span class="sep">/</span><span class="np">आयु सोया सोबा (१०-१५ मिनेट लाग्छ)</span></span></b> <span class="tag">あゆそば</span></li>
+            <li><b><span class="jp-main">ろっくあいす</span><span class="subcopy">ロックアイス<span class="sep">/</span><span class="np">बरफ</span></span></b> <span class="tag">こおり（コオリ）</span></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="menu-acc">
+        <summary class="triple"><span class="jp-main">むりょう サービス</span><span class="subcopy">無料サービス<span class="sep">/</span><span class="np">निःशुल्क सेवा</span></span></summary>
+        <div class="menu-content">
+          <ul>
+            <li><b><span class="jp-main">ほうじちゃ</span><span class="subcopy">ほうじ茶<span class="sep">/</span><span class="np">होउजिचा</span></span></b> <span class="tag">おちゃ（オチャ）</span></li>
+            <li><b><span class="jp-main">せんちゃ（よる は キホンテキ に ていきょう しない）</span><span class="subcopy">煎茶（夜は基本的に提供しない）<span class="sep">/</span><span class="np">सेनचा (राति सामान्यतया दिइँदैन)</span></span></b> <span class="tag">せんちゃ（センチャ）</span></li>
+            <li><b><span class="jp-main">みず</span><span class="subcopy">水<span class="sep">/</span><span class="np">पानी</span></span></b> <span class="tag">みず（ミズ）</span></li>
+            <li><b><span class="jp-main">こおりみず</span><span class="subcopy">氷水<span class="sep">/</span><span class="np">बरफ पानी</span></span></b> <span class="tag">こおりみず（コオリミズ）</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="memo-guide">
+    <div class="body">
+      <details class="menu-acc order-guide" id="order-memo" open>
+        <summary class="triple"><span class="jp-main">のみものの ちゅうもんメモの かきかた</span><span class="subcopy">飲み物の注文メモの書き方<span class="sep">/</span><span class="np" lang="ne">पेय पदार्थको अर्डर लेख्ने तरिका</span></span></summary>
+        <div class="menu-content">
+          <p class="triple"><span class="jp-main">① いちばん うえに、へやの なまえを ひらがなで かきます。</span><span class="subcopy">一番上に、部屋名をひらがなで書きます。例：やまぶき・さくら<span class="sep">/</span><span class="np" lang="ne">सबैभन्दा माथि कोठाको नाम हिरागानामा लेख्नुहोस्। उदाहरण: やまぶき・さくら</span></span></p>
+          <p class="triple"><span class="jp-main">② その したに、のみものの なまえを かきます。かずは、なまえの まよこに「正」で かきます。</span><span class="subcopy">その下に飲み物名を書き、数量は名前の真横に「正」の字で記入します。<span class="sep">/</span><span class="np" lang="ne">त्यसको तल पेय पदार्थको नाम लेख्नुहोस्। संख्या नामको ठीक छेउमा तल देखाएझैँ धर्का थप्दै लेख्नुहोस्।</span></span></p>
+          <p class="triple"><span class="jp-main">③ べつに グラスが ひつような ときは、のみものの なまえの みぎななめ したに、グラスの かずを かいて、まるで かこみます。</span><span class="subcopy">瓶ビールなど、別にグラスが必要なときは、飲み物名の右斜め下にグラス数を書き、丸で囲みます。<span class="sep">/</span><span class="np" lang="ne">बोतलको बियर जस्ता पेयसँग छुट्टै गिलास चाहिँदा, पेयको नामको दायाँतिर अलि तल गिलासको संख्या अंकमा लेखेर गोलो घेरा लगाउनुहोस्।</span></span></p>
+
+          <figure class="og-figure">
+            <div class="og-example-layout">
+              <svg class="og-example" viewBox="0 0 320 365" role="img" aria-labelledby="og-title og-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="og-title">注文メモの見本：やまぶき、アサヒ2本・グラス3個、梅サワー1杯 / अर्डरको उदाहरण: यामाबुकी, आसाही बियर २ बोतल, छुट्टै गिलास ३ वटा र उमे सावर १ गिलास</title>
+                <desc id="og-desc">部屋名は上部にひらがな。アサヒの真横に正の字の2画、アサヒの右斜め下に丸で囲んだ3。梅サワーの真横に1画を記入。 / माथि कोठाको नाम हिरागानामा छ। आसाहीको ठीक छेउमा 「正」 का २ धर्का छन् र नामको दायाँतिर अलि तल घेराभित्र ३ छ। उमे सावरको ठीक छेउमा १ धर्का छ。</desc>
+                <rect x="1" y="1" width="318" height="363" rx="8" fill="#fffefa" stroke="#c6b9a6" stroke-width="2"/>
+                <path d="M16 27H304" stroke="#ded4c6"/>
+                <g fill="#241d1a" font-size="31" font-weight="600">
+                  <text x="27" y="91">やまぶき</text>
+                  <text x="27" y="167">アサヒ</text>
+                  <text x="27" y="288" font-size="29">梅サワー</text>
+                </g>
+                <path d="M150 143H188M169 143V181" fill="none" stroke="#306e66" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="148" cy="211" r="21" fill="none" stroke="#a3542c" stroke-width="2.5"/>
+                <text x="148" y="219" text-anchor="middle" font-size="25" fill="#a3542c">3</text>
+                <path d="M160 269H198" stroke="#306e66" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+              <dl class="og-legend">
+                <dt>へやの なまえ<span class="subcopy np" lang="ne">कोठाको नाम</span></dt><dd>やまぶき（ひらがな）<span class="subcopy np" lang="ne">やまぶき (यामाबुकी) — हिरागानामा</span></dd>
+                <dt>のみものの かず<span class="subcopy np" lang="ne">पेय पदार्थको संख्या</span></dt><dd>アサヒ 2ほん・梅サワー 1ぱい<br>名前の真横に「正」の画数で記入。<span class="subcopy np" lang="ne">आसाही बियर २ बोतल र उमे सावर १ गिलास। पेयको नामको ठीक छेउमा 「正」 का धर्का थपेर संख्या लेख्नुहोस्।</span></dd>
+                <dt>グラスの かず<span class="subcopy np" lang="ne">छुट्टै गिलासको संख्या</span></dt><dd>アサヒ用のグラス 3こ<br>名前の右斜め下に、丸で囲んで記入。<span class="subcopy np" lang="ne">आसाही बियरका लागि छुट्टै गिलास ३ वटा। पेयको नामको दायाँतिर अलि तल संख्या लेखेर गोलो घेरा लगाउनुहोस्।</span></dd>
+              </dl>
+            </div>
+            <figcaption class="subcopy">見本：やまぶきのお客様から、アサヒ2本・グラス3個・梅サワー1杯の注文を受けた場合。<span class="np" lang="ne">उदाहरण: やまぶき कोठाबाट आसाही बियर २ बोतल, छुट्टै गिलास ३ वटा र उमे सावर १ गिलासको अर्डर।</span></figcaption>
+          </figure>
+          <div class="og-key"><span class="jp-main">のみものの かず ＝「正」 ／ グラスの かず ＝ まるで かこんだ すうじ</span><span class="subcopy np" lang="ne">पेय पदार्थको संख्या = धर्का / छुट्टै गिलासको संख्या = घेराभित्र अंक</span></div>
+          <h3 class="menu-heading">「正」の かきかた / 正の字の書き方<span class="subcopy np" lang="ne">「正」 का धर्काले संख्या लेख्ने तरिका</span></h3>
+          <p class="triple"><span class="jp-main">1つ ふえる たびに、1かくずつ たします。5つで「正」に なります。</span><span class="subcopy">1つ増えるたびに1画ずつ足します。5つで「正」が完成します。<span class="sep">/</span><span class="np" lang="ne">एक थपिँदा एउटा धर्का थप्नुहोस्। पाँच धर्काले एक समूह बन्छ।</span></span></p>
+          <div class="og-tallies" aria-label="1から5までの正の字の書き方 / १ देखि ५ सम्म 「正」 का धर्का लेख्ने तरिका">
+            <div class="og-tally"><svg viewBox="0 0 60 60" role="img" aria-label="1個：1画 / १ वटा: १ धर्का"><g fill="none" stroke="#306e66" stroke-width="2.8" stroke-linecap="round"><path d="M10 10H50"/></g></svg><b>1</b></div>
+            <div class="og-tally"><svg viewBox="0 0 60 60" role="img" aria-label="2個：2画 / २ वटा: २ धर्का"><g fill="none" stroke="#306e66" stroke-width="2.8" stroke-linecap="round"><path d="M10 10H50"/><path d="M30 10V50"/></g></svg><b>2</b></div>
+            <div class="og-tally"><svg viewBox="0 0 60 60" role="img" aria-label="3個：3画 / ३ वटा: ३ धर्का"><g fill="none" stroke="#306e66" stroke-width="2.8" stroke-linecap="round"><path d="M10 10H50"/><path d="M30 10V50"/><path d="M30 30H47"/></g></svg><b>3</b></div>
+            <div class="og-tally"><svg viewBox="0 0 60 60" role="img" aria-label="4個：4画 / ४ वटा: ४ धर्का"><g fill="none" stroke="#306e66" stroke-width="2.8" stroke-linecap="round"><path d="M10 10H50"/><path d="M30 10V50"/><path d="M30 30H47"/><path d="M13 30V50"/></g></svg><b>4</b></div>
+            <div class="og-tally"><svg viewBox="0 0 60 60" role="img" aria-label="5個：5画 / ५ वटा: ५ धर्का"><g fill="none" stroke="#306e66" stroke-width="2.8" stroke-linecap="round"><path d="M10 10H50"/><path d="M30 10V50"/><path d="M30 30H47"/><path d="M13 30V50"/><path d="M10 50H50"/></g></svg><b>5</b></div>
+          </div>
+          <p class="triple note"><span class="jp-main">かくにん れんしゅう：「アサヒ 2ほん、グラス 3こ」を メモに かいて みましょう。</span><span class="subcopy">確認練習：「アサヒ2本、グラス3個」をメモに書いてみましょう。<span class="sep">/</span><span class="np" lang="ne">अभ्यास: आसाही बियर २ बोतल र गिलास ३ वटा कागजमा लेख्नुहोस्।</span></span></p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<div class="fab-wrap" aria-label="クイックナビ">
+  <button class="fab" id="fab-top" title="ページトップへ" aria-label="ページトップへ">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+  <a class="fab" id="fab-home" href="../index.html" title="ホームへ" aria-label="ホームへ">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 10l9-7 9 7v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/>
+      <path d="M9 21V9h6v12"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  const adjust = el=>{
+    if(!el) return;
+    try{
+      const isPages = location.pathname.includes('/fudotaki-manual/');
+      el.href = isPages ? '/fudotaki-manual/index.html' : '../index.html';
+    }catch(e){}
+  };
+  adjust(document.getElementById('btn-home'));
+  adjust(document.getElementById('fab-home'));
+})();
+
+(function(){
+  const blocks=[...document.querySelectorAll('.block')];
+  const indexOf=id=>blocks.findIndex(b=>b.id===id);
+  const goto=i=>{
+    if(i<0||i>=blocks.length) return;
+    const id=blocks[i].id;
+    location.hash='#'+id;
+    blocks[i].scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  let sx=0,sy=0,t0=0;
+  document.addEventListener('touchstart',e=>{
+    const t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; t0=Date.now();
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    const t=e.changedTouches[0]; const dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>60 && Math.abs(dy)<40 && (Date.now()-t0)<600){
+      const id=(location.hash||'#toc').slice(1); const i=indexOf(id); if(i<0) return;
+      if(dx<0) goto(i+1); else goto(i-1);
+    }
+  },{passive:true});
+})();
+
+(function(){
+  const topBtn=document.getElementById('fab-top');
+  const homeBtn=document.getElementById('fab-home');
+  const onScroll=()=>{
+    const y=window.scrollY||document.documentElement.scrollTop;
+    const show=y>240;
+    topBtn.classList.toggle('show',show);
+    homeBtn.classList.toggle('show',show);
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('load',onScroll);
+  topBtn.addEventListener('click',()=>{ window.scrollTo({top:0,behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>

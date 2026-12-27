@@ -3,29 +3,19 @@
    - Assets (images/css/js/audio): stale-while-revalidate
    - Immediate update: skipWaiting + clients.claim
 */
-const CACHE_VERSION = 'v1.2.6';
+const CACHE_VERSION = 'v1.2.7';
 const CACHE_NAME    = `fudotaki-manual-${CACHE_VERSION}`;
 
-/* GitHub Pages での配信パス（絶対パス） */
+/* プリキャッシュするファイル（sw.js からの相対パス。GitHub Pages でもローカルでも同じ）
+   同じファイルを二重に書くと addAll が失敗し、オフライン保存が動かなくなるので注意 */
 const CORE = [
-  '/fudotaki-manual/',
-  '/fudotaki-manual/index.html',
-  '/fudotaki-manual/assets/css/theme.css',
-  '/fudotaki-manual/assets/img/top/washi-bg.jpg',
-  '/fudotaki-manual/assets/img/top/top2.jpg',
-  '/fudotaki-manual/pages/service-rules.html',
-  '/fudotaki-manual/assets/img/dinner-guide/service-rules.png',
-  '/fudotaki-manual/manifest.webmanifest',
-];
-
-/* ローカル/相対パスでも動くよう最低限の相対パスもプリキャッシュ */
-const CORE_LOCAL = [
   './',
   './index.html',
   './assets/css/theme.css',
   './assets/img/top/washi-bg.jpg',
   './assets/img/top/top2.jpg',
   './pages/service-rules.html',
+  './pages/drink-guide.html',
   './assets/img/dinner-guide/service-rules.png',
   './pages/season-dinner.html',
   './manifest.webmanifest',
@@ -35,7 +25,7 @@ const CORE_LOCAL = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll([...CORE, ...CORE_LOCAL]))
+      .then((cache) => cache.addAll(CORE))
       .then(() => self.skipWaiting()) // 新SWを即座に待機解除
   );
 });
